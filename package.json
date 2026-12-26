@@ -1,0 +1,30 @@
+{
+  "name": "agrowater-arna",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node server.mjs",
+    "start": "node server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/api.test.mjs && vitest run src",
+    "format": "prettier --write src server.mjs tests"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@reduxjs/toolkit": "2.16.0",
+    "react-redux": "9.3.1",
+    "react-router-dom": "7.18.7",
+    "lucide-react": "1.88.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "prettier": "3.10.2",
+    "@types/node": "26.6.11"
+  }
+}

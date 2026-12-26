@@ -1,0 +1,801 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #173c36;
+  background: #f5f5ef;
+  --g: #134f47;
+  --d: #61746c;
+  --l: #dce2d8;
+  --p: #fffefa;
+  --s: Georgia, serif;
+}
+a,
+button,
+summary,
+select {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #ca7725;
+  outline-offset: 3px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font: normal 44px/1.08 var(--s);
+  letter-spacing: -1.3px;
+}
+h2 {
+  font-size: 29px;
+  letter-spacing: -0.7px;
+}
+p {
+  color: var(--d);
+  margin: 12px 0 21px;
+}
+small {
+  display: block;
+  color: var(--d);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.eyebrow,
+.legend,
+.caption,
+.head {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+.eyebrow {
+  color: #42695d;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font: 700 32px var(--s);
+  letter-spacing: -1px;
+  gap: 11px;
+}
+.brand span {
+  font:
+    600 13px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.2px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid #668779;
+}
+.login {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  min-height: 100dvh;
+  background: var(--p);
+}
+.poster {
+  padding: clamp(30px, 4vw, 80px);
+  background: #95bfbc url("/steppe.svg") center center/cover;
+  display: flex;
+  flex-direction: column;
+}
+.poster .legend {
+  margin-top: clamp(55px, 10vh, 136px);
+  width: max-content;
+  border-top: 1px solid #315e5290;
+  padding-top: 12px;
+  gap: 42px;
+}
+.poster h1 {
+  margin-top: 18px;
+  font-size: clamp(64px, 7.6vw, 138px);
+  line-height: 0.88;
+  letter-spacing: -4px;
+}
+.caption {
+  margin-top: auto;
+  color: white;
+  background: #143c35de;
+  padding: 13px 18px;
+  justify-content: space-between;
+  letter-spacing: 1px;
+  border-radius: 5px;
+}
+.enter {
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  padding: 45px 6%;
+}
+.enter > div {
+  width: min(100%, 410px);
+}
+.enter h2 {
+  font-size: clamp(42px, 4vw, 65px);
+  margin-top: 11px;
+  letter-spacing: -2px;
+}
+.enter p {
+  font-size: 16px;
+  margin-bottom: 26px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  text-align: left;
+  width: 100%;
+  background: white;
+  margin-bottom: 11px;
+  border-radius: 13px;
+  border: 1px solid var(--l);
+  padding: 19px;
+}
+.person:hover,
+.quiet:hover,
+.ticket:hover {
+  background: #f3f6ee;
+}
+.person[aria-pressed="true"] {
+  background: #ecf4e9;
+  box-shadow: inset 0 0 0 1px var(--g);
+  border-color: var(--g);
+}
+.person svg {
+  height: 26px;
+  width: 26px;
+  stroke-width: 1.5;
+}
+.person i {
+  border-radius: 50%;
+  border: 1px solid #9dad9f;
+  height: 17px;
+  width: 17px;
+  margin-left: auto;
+  flex: none;
+}
+.person[aria-pressed="true"] i {
+  border: 5px solid var(--g);
+}
+.person strong {
+  font-size: 17px;
+}
+.primary,
+.quiet,
+nav a,
+summary,
+.pop label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+.primary,
+.quiet {
+  padding: 12px 17px;
+  border-radius: 9px;
+}
+.primary {
+  color: white;
+  background: var(--g);
+}
+.primary:hover {
+  background: #236d61;
+}
+.wide {
+  width: 100%;
+  justify-content: space-between;
+  padding: 16px 21px;
+  margin: 13px 0 17px;
+}
+.enter > div > small {
+  text-align: center;
+}
+.wrap {
+  width: min(1240px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--p);
+  border-bottom: 1px solid var(--l);
+}
+.top,
+.account,
+nav,
+.actions,
+.tools,
+.rowTitle,
+.decide,
+footer,
+.log,
+.meter div {
+  display: flex;
+  align-items: center;
+}
+.top {
+  gap: 5%;
+  min-height: 80px;
+}
+nav {
+  gap: 24px;
+  align-self: stretch;
+}
+nav a {
+  border-bottom: 3px solid transparent;
+  height: 100%;
+  color: var(--d);
+  white-space: nowrap;
+  padding-top: 3px;
+}
+nav a.active {
+  border-color: var(--g);
+  color: var(--g);
+}
+.account {
+  margin-left: auto;
+  gap: 20px;
+  font-size: 14px;
+}
+.account .quiet {
+  border: 1px solid var(--l);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.banner {
+  margin: 26px 0 23px;
+  padding: 30px 34px;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #e6ede0 20%, #e6ede0ef 32%, transparent 69%),
+    url("/steppe.svg") right 54%/68% auto no-repeat,
+    #e6ede0;
+}
+.banner h1 {
+  margin: 12px 0;
+  font-size: clamp(38px, 4vw, 58px);
+}
+.chips span {
+  margin: 0 8px;
+  color: #7b9186;
+}
+.actions {
+  gap: 12px;
+}
+input,
+select,
+.input {
+  background: var(--p);
+  border: 1px solid #cfd8ce;
+  border-radius: 9px;
+  min-width: 0;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+.input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.input input {
+  border: none;
+  width: 100%;
+  padding: 0;
+  min-height: 46px;
+}
+.actions .primary {
+  min-height: 48px;
+}
+.tools,
+.rowTitle,
+.meter div,
+footer,
+.log {
+  justify-content: space-between;
+}
+.tools {
+  margin: 7px 0 11px;
+  color: var(--d);
+}
+.tools .quiet,
+summary {
+  font-weight: 500;
+  font-size: 13px;
+  padding: 7px 4px;
+}
+summary {
+  display: flex;
+}
+details {
+  position: relative;
+}
+.pop,
+.panel {
+  background: var(--p);
+  border: 1px solid var(--l);
+  border-radius: 15px;
+}
+.pop {
+  position: absolute;
+  right: 0;
+  z-index: 3;
+  width: min(320px, 87vw);
+  padding: 18px;
+  box-shadow: 0 13px 32px #123a3021;
+}
+.pop input {
+  min-height: auto;
+  accent-color: var(--g);
+}
+.pop .quiet {
+  display: flex;
+  color: #923d25;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(335px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ledger {
+  overflow: hidden;
+}
+.ticket,
+.head {
+  display: grid;
+  grid-template-columns: minmax(165px, 1fr) minmax(90px, 0.45fr) 118px 20px;
+  gap: 8px;
+  padding: 16px 21px;
+  align-items: center;
+}
+.head {
+  background: #e9ede4;
+  color: #546c61;
+  letter-spacing: 1px;
+  padding-block: 14px;
+}
+.ticket + .ticket,
+.log + .log {
+  border-top: 1px solid #e8eae3;
+}
+.ticket b {
+  overflow-wrap: anywhere;
+}
+.ticket strong,
+.meter b {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.ticket svg {
+  color: #728c82;
+}
+.current {
+  background: #dfefe7;
+  box-shadow: inset 4px 0 var(--g);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 5px 9px;
+  width: max-content;
+}
+.pill:before {
+  content: "";
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.pending {
+  color: #85520b;
+  background: #ffedc7;
+}
+.approved {
+  color: #21624c;
+  background: #dbf1e3;
+}
+.declined {
+  color: #983b2c;
+  background: #ffe5dc;
+}
+.summary,
+.create {
+  padding: 26px;
+  overflow-wrap: anywhere;
+}
+.summary h2 {
+  margin: 10px 0 20px;
+}
+.meter {
+  margin: 18px 0;
+}
+.meter > span,
+.meter i {
+  display: block;
+  border-radius: 20px;
+  height: 7px;
+  background: #e9eee6;
+  margin-top: 8px;
+}
+.meter i {
+  background: #307b70;
+}
+.meter:nth-child(even) i {
+  background: #da9341;
+}
+aside {
+  position: sticky;
+  top: 12px;
+}
+.rowTitle {
+  margin-top: 16px;
+}
+.summary nav {
+  height: 41px;
+  border-bottom: 1px solid var(--l);
+}
+.summary > .quiet,
+.create > .quiet {
+  padding: 3px 0;
+  color: var(--g);
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+dt {
+  color: var(--d);
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+.formula {
+  padding: 16px;
+  background: #edf3e8;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+.formula strong {
+  display: block;
+  font: normal 32px var(--s);
+  margin: 3px 0;
+}
+.danger,
+[role="alert"] {
+  color: #97321f;
+}
+.decide {
+  flex-wrap: wrap;
+}
+.history {
+  padding: 0;
+}
+.history li {
+  display: flex;
+  gap: 13px;
+  margin-top: 20px;
+}
+.log {
+  padding: 18px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.create {
+  max-width: 780px;
+  margin: 30px auto;
+}
+.create h1 {
+  margin: 22px 0;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.formgrid input,
+.formgrid select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 65px 15px;
+}
+.center svg {
+  height: 28px;
+  width: 28px;
+}
+.spin {
+  animation: turn 1s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+footer {
+  padding: 27px 0;
+  color: var(--d);
+  font-size: 12px;
+}
+@media (max-width: 1080px) {
+  .brand span,
+  .account span {
+    display: none;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 315px;
+  }
+  .summary {
+    padding: 17px;
+  }
+  .ticket,
+  .head {
+    padding: 12px;
+    grid-template-columns: minmax(120px, 1fr) 85px 105px;
+  }
+  .ticket svg {
+    display: none;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .input {
+    min-width: 260px;
+  }
+}
+@media (max-width: 880px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .workspace.open .ledger {
+    display: none;
+  }
+  .top {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    overflow-x: auto;
+  }
+  .account span {
+    display: block;
+  }
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .poster {
+    min-height: 240px;
+    background-position: center 54%;
+    padding: 21px;
+  }
+  .poster .legend,
+  .caption {
+    display: none;
+  }
+  .poster h1 {
+    font-size: 62px;
+    letter-spacing: -2px;
+    margin-top: 17px;
+  }
+  .enter {
+    padding: 30px 6%;
+  }
+  .input {
+    flex-basis: 100%;
+  }
+  .banner {
+    padding: 20px;
+    background-size:
+      auto,
+      90% auto;
+  }
+  .actions select {
+    flex: 1;
+  }
+  .banner h1 {
+    font-size: 36px;
+  }
+  .account {
+    gap: 6px;
+  }
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .brand {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .account b,
+  .account small {
+    font-size: 11px;
+  }
+  nav {
+    gap: 14px;
+  }
+  nav a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .top nav svg {
+    display: none;
+  }
+  .banner {
+    background:
+      linear-gradient(90deg, #e6ede0 18%, #e6ede0b0 69%, #e6ede033),
+      url("/steppe.svg") center 53% / cover;
+    margin: 15px 0;
+  }
+  .ticket {
+    grid-template-columns: 1fr auto;
+  }
+  .ticket .pill {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ticket > span:first-child {
+    grid-row: 1/3;
+  }
+  .ticket strong {
+    text-align: right;
+  }
+  .head {
+    display: none;
+  }
+  .actions .primary {
+    width: 100%;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .summary,
+  .create {
+    padding: 15px;
+  }
+  .tools {
+    margin-bottom: 5px;
+  }
+  .chips {
+    font-size: 13px;
+  }
+  .quiet,
+  .primary {
+    padding: 11px;
+  }
+  .person {
+    padding: 14px;
+    gap: 10px;
+  }
+  footer {
+    flex-direction: column;
+  }
+  .enter h2 {
+    font-size: 36px;
+  }
+  .enter p {
+    font-size: 14px;
+  }
+  .poster {
+    min-height: 186px;
+  }
+  .poster h1 {
+    font-size: 48px;
+  }
+  .enter {
+    padding: 22px 5%;
+  }
+  .actions select {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .rowTitle {
+    margin-top: 8px;
+  }
+}
+
+.poster {
+  background-image:
+    linear-gradient(145deg, #bad7cc77 12%, transparent 45%), url("/steppe.svg");
+  background-position: center 25%;
+}
+.poster .legend {
+  margin-top: clamp(26px, 5vh, 74px);
+}
+.poster h1 {
+  font-size: clamp(60px, min(6.5vw, 10vh), 122px);
+}
+.banner {
+  background-image:
+    linear-gradient(90deg, #e6ede0 20%, #e6ede0 32%, transparent 67%),
+    url("/steppe.svg");
+}
+@media (max-width: 880px) {
+  .poster {
+    background:
+      linear-gradient(90deg, #dddfbfee 0%, #efe3bda8 34%, transparent 75%),
+      url("/steppe.svg") center 53% / cover;
+  }
+  .poster h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+  .banner {
+    background-image:
+      linear-gradient(90deg, #e6ede0 24%, #e6ede0bd 50%, transparent 90%),
+      url("/steppe.svg");
+  }
+}
+@media (max-width: 620px) {
+  .poster h1 {
+    font-size: 42px;
+  }
+  .banner h1 {
+    font-size: 32px;
+  }
+  .ticket small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

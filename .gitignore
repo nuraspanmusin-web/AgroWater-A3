@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env*
+*.tsbuildinfo
+__pycache__/
+*.exe
